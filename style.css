@@ -1,0 +1,260 @@
+body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.container { width: 100%; max-width: 1000px; position: relative; z-index: 10; }
+
+header { margin-bottom: 25px; }
+
+.logo-wrapper {
+    display: flex;
+    align-items: center; 
+    gap: 15px;           
+    margin-bottom: 25px;
+}
+
+.logo-text {
+    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(to right, #ffffff 20%, #3b82f6 50%, #ffffff 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.4));
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+.badge { 
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    padding: 6px 12px; 
+    border-radius: 6px; 
+    font-size: 0.85rem; 
+    text-transform: uppercase;
+    font-weight: bold;
+    height: fit-content;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
+}
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 15px; 
+    margin-bottom: 20px; 
+}
+
+.stat-card {
+    background: rgba(30, 30, 30, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.15);
+    border-color: #3b82f6;
+}
+
+.value { font-size: 1.6rem; font-weight: bold; margin-top: 5px; }
+
+/* --- BARRE DE PROGRESSION XP (JEU VIDÉO) --- */
+.xp-bar-wrapper {
+    width: 100%;
+    background: rgba(20, 20, 20, 0.8);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5); /* Effet creusé pour le fond */
+}
+
+.xp-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.xp-title {
+    color: #888;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.xp-percentage {
+    color: #4ade80;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+}
+
+.xp-track {
+    width: 100%;
+    height: 24px; /* Hauteur de la barre d'XP */
+    background: #0a0a0a;
+    border-radius: 12px;
+    border: 2px solid #222;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.9);
+}
+
+.xp-fill {
+    height: 100%;
+    width: 0%; /* Sera animé par le JavaScript */
+    background-color: #3b82f6; /* Couleur de base */
+    /* Dégradé néon (Bleu foncé -> Bleu clair -> Vert) */
+    background-image: linear-gradient(90deg, #1e3a8a, #3b82f6, #4ade80);
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.5); /* Halo lumineux */
+    position: relative;
+}
+
+/* Ajout des rayures animées style barre de chargement jeu vidéo */
+.xp-fill::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background-image: linear-gradient(
+        -45deg, 
+        rgba(255, 255, 255, 0.15) 25%, 
+        transparent 25%, 
+        transparent 50%, 
+        rgba(255, 255, 255, 0.15) 50%, 
+        rgba(255, 255, 255, 0.15) 75%, 
+        transparent 75%, 
+        transparent
+    );
+    background-size: 40px 40px;
+    animation: moveStripes 1.5s linear infinite;
+    border-radius: 10px;
+}
+
+@keyframes moveStripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 0; }
+}
+
+.share-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.btn-secondary {
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #3b82f6;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.btn-secondary:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.entry-form {
+    background: rgba(30, 30, 30, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.input-group { display: flex; flex-direction: column; gap: 8px; }
+
+input {
+    background: #121212;
+    border: 1px solid #444;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(58%) sepia(97%) saturate(2337%) hue-rotate(338deg) brightness(102%) contrast(106%);
+    cursor: pointer;
+}
+
+#input-date { width: 160px; }
+#input-hands, #input-gain { width: 110px; }
+
+.btn-add {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover { background: #2563eb; transform: translateY(-2px); }
+
+.chart-container {
+    background: rgba(30, 30, 30, 0.9);
+    border-radius: 12px;
+    border: 1px solid #444;
+    padding: 20px;
+    height: 400px;
+    margin-bottom: 30px;
+}
+
+.history-section { background: rgba(30, 30, 30, 0.9); padding: 25px; border-radius: 12px; border: 1px solid #333; }
+.table-container { max-height: 300px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+
+.btn-delete { background: none; border: 1px solid #ff5555; color: #ff5555; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+.btn-reset { background: none; border: none; color: #555; font-size: 0.8rem; cursor: pointer; text-decoration: underline; width: 100%; margin-top: 20px; }
